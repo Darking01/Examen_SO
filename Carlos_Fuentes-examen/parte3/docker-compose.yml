@@ -1,0 +1,49 @@
+version: "3.9"
+
+services:
+  db:
+    image: mongo:6.0
+    container_name: db-examen
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: examen123
+      MONGO_INITDB_DATABASE: examdb
+    volumes:
+      - db-data:/data/db
+    networks:
+      - backend
+
+  api:
+    build: ./api
+    container_name: api-examen
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      DB_HOST: db
+      DB_NAME: examdb
+    depends_on:
+      - db
+    networks:
+      - backend
+
+  web:
+    image: nginx:alpine
+    container_name: web-examen
+    ports:
+      - "8080:80"
+    volumes:
+      - ./web:/usr/share/nginx/html
+    depends_on:
+      - api
+    networks:
+      - frontend
+      - backend
+
+networks:
+  frontend:
+  backend:
+
+volumes:
+  db-data:

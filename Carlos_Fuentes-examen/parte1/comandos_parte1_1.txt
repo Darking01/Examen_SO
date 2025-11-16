@@ -1,0 +1,117 @@
+Microsoft Windows [Versión 10.0.26200.7171]
+(c) Microsoft Corporation. Todos los derechos reservados.
+
+C:\Users\jcaba>docker volume create datos-examen
+datos-examen
+C:\Users\jcaba>  postgres:15-alpine
+El nombre de archivo, el nombre de directorio o la sintaxis de la etiqueta del volumen no son correctos.
+C:\Users\jcaba>docker run -d --name db-examen ^
+¿Más?  -e POSTGRES_PASSWORD=examen123 ^
+¿Más?  -e POSTGRES_DB=testdb ^
+¿Más?  -v datos-examen:/var/lib/postgresql/data ^
+¿Más?  -p 5432:5432 postgres:15-alpine
+Unable to find image 'postgres:15-alpine' locally
+15-alpine: Pulling from library/postgres
+ed8022888ce7: Pull complete
+cf483249d3ce: Pull complete
+c18556747022: Pull complete
+f4a697983360: Pull complete
+6af6fa6f0560: Pull complete
+e0ea33b53489: Pull complete
+e7391a4eb551: Pull complete
+9cca80c19080: Pull complete
+5dbcbe36cbe3: Pull complete
+cf0a695ab338: Pull complete
+Digest: sha256:aa7b1ef595e165f0b780162e3a41edd0a7ed3ea672eb8a0f81615ba725e62bc5
+Status: Downloaded newer image for postgres:15-alpine
+a8a4934b2fdba27cb710040da7ad8068651c58e0125570fcf009d32e07afea5c
+
+C:\Users\jcaba>
+C:\Users\jcaba>docker logs db-examen
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+sh: locale: not found
+2025-11-15 23:12:09.695 UTC [35] WARNING:  no usable system locales were found
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+waiting for server to start....2025-11-15 23:12:13.050 UTC [41] LOG:  starting PostgreSQL 15.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+2025-11-15 23:12:13.057 UTC [41] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2025-11-15 23:12:13.083 UTC [44] LOG:  database system was shut down at 2025-11-15 23:12:11 UTC
+2025-11-15 23:12:13.106 UTC [41] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down...2025-11-15 23:12:13.499 UTC [41] LOG:  received fast shutdown request
+.2025-11-15 23:12:13.505 UTC [41] LOG:  aborting any active transactions
+2025-11-15 23:12:13.515 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+2025-11-15 23:12:13.518 UTC [42] LOG:  shutting down
+2025-11-15 23:12:13.524 UTC [42] LOG:  checkpoint starting: shutdown immediate
+2025-11-15 23:12:13.888 UTC [42] LOG:  checkpoint complete: wrote 921 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.120 s, sync=0.226 s, total=0.370 s; sync files=301, longest=0.005 s, average=0.001 s; distance=4238 kB, estimate=4238 kB
+2025-11-15 23:12:13.938 UTC [41] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2025-11-15 23:12:14.111 UTC [1] LOG:  starting PostgreSQL 15.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+2025-11-15 23:12:14.111 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2025-11-15 23:12:14.112 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2025-11-15 23:12:14.122 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2025-11-15 23:12:14.141 UTC [57] LOG:  database system was shut down at 2025-11-15 23:12:13 UTC
+2025-11-15 23:12:14.166 UTC [1] LOG:  database system is ready to accept connections
+
+C:\Users\jcaba>docker stop db-examen
+db-examen
+
+C:\Users\jcaba>docker rm db-examen
+db-examen
+
+C:\Users\jcaba>docker run -d ^
+¿Más?   --name db-examen ^
+¿Más?   -e POSTGRES_PASSWORD=examen123 ^
+¿Más?   -e POSTGRES_DB=testdb ^
+¿Más?   -v datos-examen:/var/lib/postgresql/data ^
+¿Más?   -p 5432:5432 ^
+¿Más?   postgres:15-alpine
+462516b10f46df4141a6bc4714b93e3565c4a6404c4b569b784bd6e78ed53873
+
+C:\Users\jcaba>
+C:\Users\jcaba>docker logs db-examen
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2025-11-15 23:14:29.255 UTC [1] LOG:  starting PostgreSQL 15.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+2025-11-15 23:14:29.255 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2025-11-15 23:14:29.255 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2025-11-15 23:14:29.267 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2025-11-15 23:14:29.288 UTC [29] LOG:  database system was shut down at 2025-11-15 23:13:27 UTC
+2025-11-15 23:14:29.313 UTC [1] LOG:  database system is ready to accept connections
+
+C:\Users\jcaba>

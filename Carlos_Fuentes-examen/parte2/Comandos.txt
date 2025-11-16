@@ -1,0 +1,46 @@
+Microsoft Windows [Versión 10.0.26200.7171]
+(c) Microsoft Corporation. Todos los derechos reservados.
+
+C:\Users\jcaba>cd Desktop
+
+C:\Users\jcaba\Desktop>cd Carlos_Fuentes-examen
+
+C:\Users\jcaba\Desktop\Carlos_Fuentes-examen>cd parte2
+
+C:\Users\jcaba\Desktop\Carlos_Fuentes-examen\parte2>docker build -t mi-app-python:examen .
+[+] Building 19.1s (12/12) FINISHED                                              docker:desktop-linux
+ => [internal] load build definition from Dockerfile                                             0.1s
+ => => transferring dockerfile: 524B                                                             0.0s
+ => [internal] load metadata for docker.io/library/python:3.11-slim                              1.1s
+ => [auth] library/python:pull token for registry-1.docker.io                                    0.0s
+ => [internal] load .dockerignore                                                                0.1s
+ => => transferring context: 118B                                                                0.0s
+ => CACHED [1/6] FROM docker.io/library/python:3.11-slim@sha256:e4676722fba839e2e5cdb844a52262b  0.1s
+ => => resolve docker.io/library/python:3.11-slim@sha256:e4676722fba839e2e5cdb844a52262b43e90e5  0.1s
+ => [internal] load build context                                                                0.1s
+ => => transferring context: 1.20kB                                                              0.0s
+ => [2/6] RUN useradd -m appuser                                                                 1.1s
+ => [3/6] WORKDIR /app                                                                           0.2s
+ => [4/6] COPY requirements.txt .                                                                0.1s
+ => [5/6] RUN pip install --no-cache-dir -r requirements.txt                                    11.1s
+ => [6/6] COPY . .                                                                               0.1s
+ => exporting to image                                                                           4.4s
+ => => exporting layers                                                                          2.5s
+ => => exporting manifest sha256:56e024b4a56f7235cbbc2a31241d5f265b167d5398b88f382f8ba6ec985b0f  0.0s
+ => => exporting config sha256:11be0ef57730b6d26b4f6d6c170324a2d4099a713420e352f81084179e63ef4a  0.0s
+ => => exporting attestation manifest sha256:f3d01355c38189decc65efe4b103e733ef4e921461ca13a5bd  0.1s
+ => => exporting manifest list sha256:426ecbd90c7806c4f8bc2bfe7e5e6c449ee9fefa3e15b30cf47f50039  0.0s
+ => => naming to docker.io/library/mi-app-python:examen                                          0.0s
+ => => unpacking to docker.io/library/mi-app-python:examen                                       1.6s
+
+C:\Users\jcaba\Desktop\Carlos_Fuentes-examen\parte2>docker run -d --name app-examen -p 5000:5000 mi-app-python:examen
+5a9d6eb2c5c777976f022bd0b17f602258f3a76f7b95bc1add4abe49e212ac9c
+
+C:\Users\jcaba\Desktop\Carlos_Fuentes-examen\parte2>curl http://localhost:5000/
+{"estudiante":"Carlos Fuentes Rapalo","mensaje":"Examen Docker"}
+
+C:\Users\jcaba\Desktop\Carlos_Fuentes-examen\parte2>curl http://localhost:5000/salud
+{"status":"ok"}
+
+C:\Users\jcaba\Desktop\Carlos_Fuentes-examen\parte2>
+
